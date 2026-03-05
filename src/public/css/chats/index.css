@@ -1,0 +1,601 @@
+.chat-page {
+    display: flex;
+    max-width: 1540px;
+    min-height: calc(100vh - 60px);
+}
+
+/* サイドバー */
+.chat-page__sidebar {
+    width: 260px;
+    background-color: rgba(134, 134, 134, 1);
+    padding: 13px 30px;
+}
+
+.chat-sidebar__title {
+    width: 200px;
+    font-size: 30px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 1);
+    text-align: center;
+    letter-spacing: 10%;
+    margin-bottom: 56px;
+}
+
+.chat-sidebar__list {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    list-style: none;
+    padding: 0;
+}
+
+.chat-sidebar__item {
+    width: 200px;
+    height: 40px;
+    margin-bottom: 43px;
+    display: block;
+    font-size: 24px;
+    color: black;
+    text-align: center;
+    text-decoration: none;
+    background-color: rgba(238, 239, 235, 1);
+    border: 1px solid rgba(238, 239, 235, 1);
+    border-radius: 5px;
+}
+
+.chat-sidebar__item:hover {
+    background-color: #f0f0f05c
+}
+
+/* メインコンテンツ */
+.chat-page__content {
+    width: calc(100% - 260px);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-page__header {
+    padding: 13px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid black;
+}
+
+.chat-header__partner {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.chat-header__avatar-wrapper {
+    width: 80px;
+    height: 80px;
+}
+
+.chat-header__avatar,
+.chat-header__avatar-placeholder {
+    width: 100%;
+    height: 100%;
+    border-radius: 999px;
+    object-fit: cover;
+    background-color: #ddd;
+}
+
+.chat-header__title {
+    font-size: 36px;
+    font-weight: 700;
+}
+
+.chat-header__complete-button-wrapper {
+    width: 165px;
+    height: 54px;
+    margin-right: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.chat-header__complete-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    font-size: 20px;
+    color: rgba(255, 255, 255, 1);
+    text-align: center;
+    text-decoration: none;
+    background-color: rgba(255, 130, 130, 1);
+    border-radius: 999px;
+}
+
+.chat-header__completed-button:hover {
+    background-color: rgb(242, 93, 83);
+}
+
+/* 商品情報 */
+.chat-page__item-info {
+    display: flex;
+    gap: 35px;
+    padding: 13px 40px;
+    border-bottom: 1px solid black;
+}
+
+.item-info__image-group {
+    width: 203px;
+    height: 206px;
+    flex-shrink: 0;
+}
+
+.item-info__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.item-info__description {
+    display: flex;
+    flex-direction: column;
+}
+
+.item-info__name {
+    font-size: 48px;
+    font-weight: 700;
+    margin: 40px 0 30px 0;
+}
+
+.item-info__price {
+    font-size: 36px;
+    margin: 0;
+}
+
+/* チャットメッセージ一覧 */
+.chat-page__messages {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex: 1;
+    overflow-y: auto; /* 必要ならスクロール */
+}
+
+.chat-message {
+    display: flex;
+}
+
+.chat-message--mine {
+    justify-content: flex-end;
+}
+
+.chat-message--partner {
+    justify-content: flex-start;
+}
+
+.chat-message__meta {
+    display: flex;
+    flex-direction: column;
+    max-width: 70%;
+}
+
+/* アイコン＋名前 */
+.chat-message__header {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.chat-message__header--mine {
+    justify-content: flex-end;
+}
+
+.chat-message__header--partner {
+    justify-content: flex-start;
+}
+
+.chat-message__user-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: #000;
+}
+
+.chat-message__avatar-wrapper {
+    width: 60px;
+    height: 60px;
+}
+
+.chat-message__avatar,
+.chat-message__avatar-placeholder {
+    width: 100%;
+    height: 100%;
+    border-radius: 999px;
+    object-fit: cover;
+    background-color: #ddd;
+}
+
+.chat-message__body{
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-message__wrapper {
+    padding: 10px 15px;
+    margin: 10px 0 5px 0;
+    border: none;
+    border-radius: 4px;
+    background-color: rgba(217, 217, 217, 1);
+}
+
+.chat-message__text {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    white-space: pre-wrap;
+}
+
+.chat-message__image-wrapper {
+    margin-top: 4px;
+}
+
+.chat-message--mine .chat-message__image-wrapper {
+    text-align: right;
+}
+
+.chat-message--partner .chat-message__image-wrapper {
+    text-align: left;
+}
+
+.chat-message__image {
+    max-width: 350px;
+    display: inline-block;
+}
+
+/* 編集モード用 */
+.chat-message__wrapper--edit {
+    background-color: rgba(173, 204, 241, 0.681);
+}
+
+.chat-message__edit-textarea {
+    width: 100%;
+    font-size: 20px;
+    font-weight: 700;
+    border: none;
+    background: transparent;
+    resize: vertical;
+    outline: none;
+}
+
+/* 編集・削除ボタン */
+.chat-message__actions,
+.chat-message__edit-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.chat-message__action {
+    font-size: 15px;
+    color: rgba(95, 95, 95, 1);
+    text-decoration: none;
+    font-family: inherit;
+    line-height: 1;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* 送信フォーム */
+.chat-page__create-form {
+    margin-top: auto; /* 最下部に固定 */
+}
+
+.chat-form__wrapper {
+    padding: 18px 25px;
+}
+
+.chat-form__errors {
+    margin-bottom:  8px;
+}
+
+.chat-form__error {
+    color: #c00;
+    font-size: 14px;
+    margin: 0;
+}
+
+.chat-form__inputs {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.chat-form__input-text {
+    flex: 1; /* 残り幅いっぱいに伸びる */
+    width: auto;
+    min-width: 0;
+    height: 44px;
+    font-size: 20px;
+    color: rgba(123, 123, 123, 1);
+    padding: 10px 19px;
+    border: 1px solid rgba(95, 95, 95, 1);
+    border-radius: 4px;
+}
+
+.chat-form__input-image-label {
+    margin-left: 18px;
+    width: 143px;
+    height: 44px;
+    font-size: 18px;
+    color: rgba(255, 85, 85, 1);
+    font-weight: bold;
+    padding: 10px 19px;
+    border: 2px solid rgba(255, 85, 85, 1);
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chat-form__input-image {
+    display: none;
+}
+
+.chat-form__button-submit {
+    width: 80px;
+    height: 61px;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    padding: 0;
+    cursor: pointer;
+}
+
+.chat-form__button-icon {
+    width: 100%;
+    height: 100%;
+}
+
+/* モーダル */
+.rating-modal {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.rating-modal:target,
+.rating-modal--open {
+    pointer-events: auto;
+    opacity: 1;
+}
+
+.rating-modal__overlay {
+    position: fixed;
+    inset: 0;
+    background-color: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.rating-modal__content {
+    width: 598px;
+    background-color: rgba(253, 252, 230, 1);
+    border: 1px solid #000;
+    border-radius: 15px;
+}
+
+.rating-modal__header {
+    padding: 20px;
+    border-bottom: 1px solid #000;
+}
+
+.rating-modal__title {
+    font-size: 38px;
+    font-weight: 400;
+    margin: 0;
+}
+
+.rating-modal__form-group {
+    padding: 16px 20px;
+    border-bottom: 1px solid #000;
+}
+
+.rating-modal__text {
+    font-size: 20px;
+    color: rgb(160, 160, 160);
+    margin: 0 0 15px;
+}
+
+.rating-modal__stars {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    color: rgb(202, 202, 202);
+}
+
+.rating-modal__star-input {
+    display: none;
+}
+
+.rating-modal__star-label {
+    font-size: 90px;
+    letter-spacing: 0.3em;
+    cursor: pointer;
+}
+
+/* 選択された星〜右側までをハイライト */
+.rating-modal__star-input:checked ~ .rating-modal__star-label,
+.rating-modal__star-label:hover,
+.rating-modal__star-label:hover ~ .rating-modal__star-label {
+    color: gold;
+}
+
+.rating-modal__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.rating-modal__error {
+    font-size: 18px;
+    color: #c00;
+}
+
+.rating-modal__submit {
+    padding: 8px 16px;
+    margin: 12px;
+    font-size: 20px;
+    color: rgb(255, 255, 255);
+    background-color: rgb(241, 92, 63);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.rating-modal__submit:hover {
+    background-color: rgb(211, 35, 0);
+}
+
+
+/* タブレット用（768〜850px） */
+@media (min-width: 768px) and (max-width: 850px) {
+    .chat-page {
+        max-width: 100%;
+    }
+
+    .chat-page__sidebar {
+        width: 230px;
+        padding: 10px 15px;
+    }
+
+    .chat-sidebar__title {
+        font-size: 24px;
+        margin-bottom: 32px;
+    }
+
+    .chat-sidebar__item {
+        width: 180px;
+        font-size: 18px;
+        margin-bottom: 24px;
+    }
+
+    .chat-page__header {
+        padding: 10px;
+        gap: 3px;
+    }
+
+    .chat-header__avatar-wrapper {
+        width: 50px;
+        height: 50px;
+    }
+
+    .chat-header__title {
+        font-size: 20px;
+    }
+
+    .chat-header__complete-button-wrapper {
+        width: 130px;
+        height: 42px;
+        margin-right: 4px;
+    }
+
+    .chat-header__complete-button {
+        font-size: 14px;
+    }
+
+    .chat-page__item-info {
+        padding: 10px 16px;
+        gap: 20px;
+    }
+
+    .item-info__image-group {
+        width: 160px;
+        height: 160px;
+    }
+
+    .item-info__name {
+        font-size: 24px;
+        margin: 16px 0 20px 0;
+    }
+
+    .item-info__price {
+        font-size: 20px;
+    }
+
+    .chat-page__messages {
+        padding: 16px;
+    }
+
+    .chat-message__meta {
+        max-width: 80%;
+    }
+
+    .chat-message__user-name {
+        font-size: 16px;
+    }
+
+    .chat-message__text {
+        font-size: 16px;
+    }
+
+    .chat-message__avatar-wrapper {
+        width: 40px;
+        height: 40px;
+    }
+
+    .chat-form__wrapper {
+        padding: 12px 16px;
+    }
+
+    .chat-form__input-text {
+        height: 40px;
+        font-size: 16px;
+        padding: 8px 12px;
+    }
+
+    .chat-form__input-image-label {
+        width: 120px;
+        height: 40px;
+        font-size: 14px;
+        padding: 8px 12px;
+    }
+
+    .chat-form__button-submit {
+        width: 60px;
+        height: 48px;
+    }
+
+    .rating-modal__content {
+        width: 370px;
+        margin: 0 auto;
+    }
+
+    .rating-modal__title {
+        font-size: 28px;
+    }
+
+    .rating-modal__text {
+        font-size: 16px;
+    }
+
+    .rating-modal__star-label {
+        font-size: 60px;
+        letter-spacing: 0.1em;
+    }
+
+    .rating-modal__submit {
+        font-size: 16px;
+        padding: 6px 12px;
+    }
+}
